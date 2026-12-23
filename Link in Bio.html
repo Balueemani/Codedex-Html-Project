@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fc">
+  <title>Link in Bio</title>
+  <link rel="stylesheet" href="Link in Bio.css">
+  <script src="Link in Bio.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-area">
+        <a class="wordmark" href="#" aria-label="Linknest home"><span class="brand-icon" id="brandIcon">L</span><span>Link in<span class="accent"> Bio</span></span></a>
+        <div class="brand-image-actions"><button class="quick-edit-button brand-image-edit" id="editBrandImage" type="button" aria-label="Change brand icon" title="Change brand icon">&#9998;</button><button class="quick-edit-button image-remove-button" id="removeBrand" type="button" aria-label="Remove brand icon">Remove</button><input class="image-picker-input" id="brandInput" type="file" accept="image/*" aria-label="Choose brand icon image"></div>
+      </div>
+      <button class="edit-button" id="openEditor" type="button">✎ &nbsp;Edit page</button>
+    </header>
+    <div class="cover" id="cover">
+      <div class="cover-image-actions"><button class="quick-edit-button cover-image-edit" id="editCoverImage" type="button" aria-label="Change cover background photo">Change photo</button><button class="quick-edit-button cover-fit-edit" id="editCoverSettings" type="button">Edit</button><button class="quick-edit-button image-remove-button" id="removeCover" type="button">Remove</button><input class="image-picker-input" id="coverInput" type="file" accept="image/*" aria-label="Choose cover image"></div>
+          <div class="avatar-container">
+            <div class="avatar" id="avatar" aria-hidden="true">YN</div>
+            <div class="avatar-image-actions"><button class="quick-edit-button avatar-image-edit" id="editProfileImage" type="button">Change photo</button><button class="quick-edit-button image-remove-button" id="removePhoto" type="button">Remove</button><input class="image-picker-input" id="photoInput" type="file" accept="image/*" aria-label="Choose profile photo"></div>
+          </div>
+          <div class="eyebrow-container">
+            <p class="eyebrow">WELCOME TO MY CORNER</p>
+          </div>
+    </div>
+    <nav class="social-links" aria-label="Social profiles">
+      <a class="social-link instagram" href="https://www.instagram.com/yourusername/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"/></svg>
+      </a>
+      <a class="social-link twitter" href="https://x.com/yourusername" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.6 22H2.5l7.3-8.4L1.8 2h6.5l4.4 6.9L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z" fill="currentColor"/></svg>
+      </a>
+      <a class="social-link email" href="mailto:yourname@example.com" aria-label="Send email">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="social-link youtube" href="https://www.youtube.com/@yourchannel" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.6 3.6 12 3.6 12 3.6s-7.6 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.8.5 9.4.5 9.4.5s7.6 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" fill="currentColor"/></svg>
+      </a>
+    </nav>
+    <main>
+       <section class="profile-page" aria-labelledby="profileName">
+       <div class="profile-hero">
+          <div class="profile-identity">
+            <h1 id="profileName">Your Name</h1>
+            <p class="profile-headline" id="profileHeadline" hidden></p>
+            <p class="profile-location" id="profileLocation" hidden></p>
+            <p class="bio" id="profileBio"></p>
+            <p class="status"><span class="status-dot"></span> Find me around the web</p>
+          </div>
+        </div>
+        <section class="profile-card" aria-label="Profile links">
+          <div class="profile-content">
+            <div class="link-list" id="linkList" aria-live="polite"></div>
+            <div class="link-list">
+              <a class="bio-link" href="https://your-html-code-url" target="_blank" rel="noopener noreferrer">
+                <span class="link-icon" aria-hidden="true">&lt;/&gt;</span>
+                <span class="link-copy">
+                  <span class="link-title">HTML Code</span>
+                  <span class="link-url">View my HTML project</span>
+                </span>
+                <span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <button class="first-link" id="addFirstLink" type="button">＋ Add your first link</button>
+          </div>
+          <footer class="profile-footer"><span>Made with <b>linknest</b></span><span id="linkCount"></span></footer>
+      </section>
+      </section>
+      <p class="page-note">One simple page for everything you share.</p>
+    </main>
+  </div>
+  <dialog class="editor-dialog" id="editorDialog" aria-labelledby="editorTitle">
+    <form class="editor-panel" id="editorForm">
+      <div class="editor-heading">
+        <div><p class="eyebrow">PERSONALIZE YOUR PAGE</p><h2 id="editorTitle">Edit your profile</h2></div>
+        <button class="close-button" id="closeEditor" type="button" aria-label="Close editor">×</button>
+      </div>
+      <label for="nameInput">Display name</label>
+      <input class="field" id="nameInput" maxlength="50" placeholder="Your name" required>
+      <label for="headlineInput">Headline or role</label>
+      <input class="field" id="headlineInput" maxlength="80" placeholder="For example, Designer or Creator">
+      <label for="locationInput">Location</label>
+      <input class="field" id="locationInput" maxlength="80" placeholder="City, country">
+      <label for="bioInput">Short bio</label>
+      <textarea class="field bio-field" id="bioInput" maxlength="180" placeholder="Tell people a little about yourself"></textarea>
+      <div class="links-heading">
+        <div><h3>Your links</h3><p>Add a title and full web address for each link.</p></div>
+        <button class="add-link-button" id="addLink" type="button">＋ Add link</button>
+      </div>
+      <div class="link-editor-list" id="linkEditorList"></div>
+      <div class="actions"><button class="cancel-button" id="cancelEditor" type="button">Cancel</button><button class="save-button" type="submit">Save page</button></div>
+      <p class="save-note">Your page is saved in this browser.</p>
+    </form>
+  </dialog>
+  <dialog class="editor-dialog" id="coverEditDialog" aria-labelledby="coverEditTitle">
+    <form class="editor-panel" id="coverEditForm">
+      <div class="editor-heading"><div><p class="eyebrow">COVER IMAGE</p><h2 id="coverEditTitle">Edit background image</h2></div><button class="close-button" id="closeCoverEdit" type="button" aria-label="Close">�</button></div>
+      <label for="coverFitInput">Image display</label>
+      <select class="field" id="coverFitInput">
+        <option value="stretch">Stretch to both sides</option>
+        <option value="contain">Show the whole image</option>
+        <option value="cover">Fill cover and crop edges</option>
+      </select>
+      <div class="actions"><button class="cancel-button" id="cancelCoverEdit" type="button">Cancel</button><button class="save-button" type="submit">Save changes</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
